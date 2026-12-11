@@ -9,12 +9,12 @@ A single-column research preprint template by [Cheng Chen](https://alexchenc10.t
 
 ## See the template in use
 
-<a href="cubeai-example.pdf#page=1"><img src="docs/previews/first-page.webp" width="360" alt="Example first page with the CubeAI logo, author affiliations, a tinted abstract, and a figure beside the text"></a>
-<a href="cubeai-example.pdf#page=2"><img src="docs/previews/algorithm-and-results.webp" width="360" alt="Example methods and results page with left-aligned pseudocode and a table beside the text"></a>
+<a href="cubeai-example.pdf#page=1"><img src="docs/previews/first-page.webp" width="360" alt="Example first page with the CubeAI logo, author affiliations, a tinted abstract, and a full-width results table"></a>
+<a href="cubeai-example.pdf#page=2"><img src="docs/previews/algorithm-and-results.webp" width="360" alt="Example methods and results page with an equation, left-aligned pseudocode, and references"></a>
 
 - **[First page](cubeai-example.pdf#page=1)** — Place your lab or university logos above the title, then set affiliations and author notes.
-- **[Methods and results](cubeai-example.pdf#page=2)** — Fit pseudocode, figures, and tables into a single-column manuscript.
-- **[Appendix](docs/previews/appendix.webp)** — Preview the tighter appendix layout and supplementary table.
+- **[Methods and results](cubeai-example.pdf#page=2)** — Keep equations, pseudocode, and references within the same column.
+- **[Appendix](docs/previews/appendix.webp)** — See the compact appendix with a diagram and table beside the text.
 
 Author names, addresses, and results in the example are placeholders.
 
