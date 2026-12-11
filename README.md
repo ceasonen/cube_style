@@ -1,17 +1,23 @@
-# CubeAI 单栏论文模板
+# CubeAI Single-Column LaTeX Template
 
-[下载模板 ZIP](cubeai-template.zip) · [查看示例 PDF](cubeai-example.pdf)
+[Download the template ZIP](cubeai-template.zip) · [View the example PDF](cubeai-example.pdf)
 
-`main.tex` 是可直接编辑的示例，`cubeai.sty` 定义版式，`references.bib` 提供示例引文。题名各行使用同一字号的 Computer Modern，学校简称使用黑色粗体无衬线。示例中的署名、邮箱和数据均为占位内容。
+CubeAI is a single-column template for research preprints. The example shows a first-page header with institutional logos, a left-aligned algorithm, and figures and tables set alongside the text that discusses them. Author names, addresses, and results in the example are placeholders.
 
-## 更换首页信息
+## Quick start
 
-- 用 `\title` 设置题名。用 `\CubeTitleBreak` 换行时，两行字号一致。
-- 用 `\CubeHeaderMarks` 放入学校 Logo。标识和横线只显示在首页，题名、作者和单位排在线下。
-- 用 `\CubeAuthor` 和 `\CubeAffiliation` 绑定作者及单位。用 `\CubeContact` 填写首页页脚的共同一作和通讯说明。
-- 摘要写在 `abstract` 环境。算法使用 `algorithm` 环境，代码使用 `lstlisting` 的 `cubeai-pseudocode` 样式。
+1. In Overleaf, choose **New Project → Upload Project** and select the template ZIP.
+2. Set the main document to `main.tex` and choose **pdfLaTeX** as the compiler.
+3. Edit the manuscript in `main.tex` and add references to `references.bib`. The layout is defined in `cubeai.sty`.
 
-例如，将示例里的魔方改为学校 Logo：
+## First page
+
+- Set the title with `\title`. Use `\CubeTitleBreak` to add a line break at the same Computer Modern font size.
+- Use `\CubeAuthor` and `\CubeAffiliation` to link authors and institutions. You can assign multiple affiliation numbers to one author. Institution abbreviations appear in bold black sans serif.
+- Set equal-contribution and corresponding-author notes with `\CubeContact`. They appear in the first-page footer.
+- Place the abstract in the `abstract` environment.
+
+Put the logo files in a `logos/` directory and replace the sample cube with the following commands. The marks and header rule appear on the first page.
 
 ```latex
 \CubeHeaderMarks{%
@@ -20,11 +26,15 @@
 }
 ```
 
-## 附录和编译
+## Algorithms, figures, and tables
 
-在 `\appendix` 后调用 `\CubeAppendixLayout` 收紧附录间距。普通宽图用 `figure`，宽表用 `table`。`\CubeInlineEvidence[.51]{正文}{图或表}` 将较窄的证据和正文并排，`.51` 是右侧占栏宽的比例。并排图表用 `\captionof{figure}{…}` 或 `\captionof{table}{…}` 编号。
+- Wrap pseudocode in an `algorithm` environment and apply the `cubeai-pseudocode` style to `lstlisting`. The title, note, and top-level code share the same left edge. Nested code keeps its indentation.
+- Use standard `figure` and `table` environments for full-width content. For narrower content, use `\CubeInlineEvidence[.51]{Text}{Figure or table}` to place it beside the discussion. The optional argument sets the right-hand block to 51% of the line width. Use `\captionof{figure}{…}` or `\captionof{table}{…}` to number inline evidence.
+- Call `\CubeAppendixLayout` after `\appendix` for tighter appendix spacing.
 
-将 ZIP 上传到 Overleaf，选择 `main.tex` 和 pdfLaTeX。本地可用 TeX Live 或 MacTeX。
+## Local compilation
+
+With TeX Live or MacTeX installed, run these commands from the template directory.
 
 ```sh
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
