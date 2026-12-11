@@ -1,0 +1,193 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,letterpaper]{article}
+\usepackage{cubeai}
+\captionsetup{font=small,labelfont=it,labelsep=period}
+\captionsetup[table]{position=above}
+
+% Replace the sample mark with your institution's logo files.
+\CubeHeaderMarks{\CubeLogo[22pt]}
+\title{From Visual Answers to Images\CubeTitleBreak
+  Measuring Transfer in Unified Multimodal Models}
+\author{%
+  \CubeAuthor{First Author}{1,*,\CubeCorresponding}\quad
+  \CubeAuthor{Second Author}{1,2,*}\quad
+  \CubeAuthor{Third Author}{2}%
+}
+\CubeAffiliations{%
+  \CubeAffiliation{1}{UNI-A}\qquad
+  \CubeAffiliation{2}{UNI-B}%
+}
+\CubeContact{%
+  \textsuperscript{*}Equal contribution.\qquad
+  \textsuperscript{\CubeCorresponding}Corresponding author: First Author
+  (\CubeEmail{first.author@example.org}).%
+}
+\hypersetup{
+  pdftitle={From Visual Answers to Images: Measuring Transfer in Unified Multimodal Models},
+  pdfauthor={First Author, Second Author, Third Author}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Models that both answer visual questions and generate images offer a way to ask
+whether improving one ability changes the other. This example describes a
+paired evaluation protocol built around two attributes, object count and
+spatial relation. A frozen model and a task-adapted version receive the same
+evaluation examples. Their answers are checked against reference labels, and
+their generated images are assessed against the requested attributes. A
+conditioning swap then probes whether an update associated with one attribute
+can affect another generation request. The protocol separates answer accuracy,
+image faithfulness, and response to the intervention.
+\end{abstract}
+
+\section{Introduction}
+
+A model can answer a question about the number of objects in an image and
+still struggle to render that number in a new scene. The two tasks share an
+attribute, but their inputs, outputs, and sources of error differ. Visual
+question answering offers an established way to test image grounding
+\citep{antol2015vqa}. Question-based assessments also provide one route to
+checking whether generated images satisfy a prompt \citep{hu2023tifa}.
+
+A useful comparison keeps the requested attribute fixed while changing the
+information available to the model. For answering, the evidence is the input
+image. For generation, the prompt specifies the attribute and the output must
+make it visible. Paired prompts and paired noise make the effect of changing
+the model easier to interpret. Measuring each task separately also makes it
+possible to observe a gain on one without assuming a corresponding gain on
+the other.
+
+\section{Evaluation protocol}
+
+\subsection{Pair the examples}
+For each question, construct a matching image-generation prompt that names
+the same object and attribute. Count prompts vary the requested number while
+keeping the object category fixed. Spatial prompts vary the relation while
+holding both objects fixed. Keep prompt families separate between development
+and evaluation to reduce the influence of repeated phrasing.
+
+\subsection{Compare the model states}
+Run the frozen and adapted models on the same examples. On the generation
+side, reuse the seed for each prompt pair so that the comparison changes only
+the model state. Keep the output resolution and sampling steps fixed as well.
+Where a setting changes across architectures, report the protocol for each
+architecture alongside its results.
+
+\begin{table}[!ht]
+  \centering
+  \caption{Illustrative accuracy (\%) on paired inputs. Bold marks the higher score in each row.}
+  \label{tab:readouts}
+  \small
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+    \toprule
+    Task & Pairs & Frozen & Adapted \\
+    \midrule
+    Visual question answering & 240 & 72.1 & \textbf{78.3} \\
+    Image generation & 240 & \textbf{65.8} & 64.2 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\subsection{Measure paired changes}
+Let $s_i^{\mathrm{adapted}}$ and $s_i^{\mathrm{frozen}}$ be the two scores for
+evaluation item $i$. The mean paired change is
+\begin{equation}
+  \Delta = \frac{1}{n}\sum_{i=1}^{n}
+  \bigl(s_i^{\mathrm{adapted}} - s_i^{\mathrm{frozen}}\bigr).
+  \label{eq:paired-change}
+\end{equation}
+Compute Equation~\eqref{eq:paired-change} separately for the two tasks in
+Table~\ref{tab:readouts}. Use exact match for answers and attribute agreement
+for generated images. Record the prompt families behind each estimate.
+
+\section{Intervention and interpretation}
+
+For each recipient prompt, choose a donor prompt with the same object category
+and a different target attribute. Compare the image obtained with the original
+conditioning update against the image produced after a norm-matched donor
+swap. Score both outputs against the recipient request and the donor request.
+This gives interpretable cases such as retaining the original count, switching
+to the donor count, or yielding an ambiguous output.
+
+The evaluator can introduce its own biases. For example, several overlapping
+objects may make a correct count hard to judge. Retain an uncertainty label,
+record the number of uncertain cases, and inspect a sample with independent
+human judgments. Report the results separately by attribute so that a reliable
+readout in one group does not hide a failure in another.
+
+\section{Reproducibility}
+
+Keep the prompts, seeds, model versions, and settings in a shared manifest.
+Record any exceptions that required rerunning an example. A reader should be
+able to recover the exact input pair and trace each aggregate to its item-level
+scores. Preserve the intermediate judgments along with generated images for
+spot checks.
+
+
+\begin{algorithm}[!htbp]
+\microtypesetup{protrusion=false}
+\caption[Paired evaluation on held-out inputs]{%
+  Paired evaluation on held-out inputs.\protect\newline
+  \textbf{Note:} Each input is shared by the two model states.}
+\label{alg:example}
+\begin{lstlisting}[style=cubeai-pseudocode,emph={score,select,mean}]
+# Score both model states on the same inputs
+differences = []
+for item in held_out_items:
+    base = score(frozen, item)
+    test = score(adapted, item)
+    differences.append(test - base)
+return mean(differences)
+\end{lstlisting}
+\end{algorithm}
+
+\FloatBarrier
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\CubeAppendixLayout
+\section{Example of inline evidence}
+
+\CubeInlineEvidence{%
+The paired test sends the same evaluation item to both model states. A
+shared scoring rule produces two scores for that item. The difference
+is computed before aggregation so the comparison accounts for case difficulty.
+}{%
+\begin{tikzpicture}[font=\small, node distance=16mm,
+  state/.style={draw=CubeRule, rounded corners=1.4pt, inner sep=4pt}]
+  \node[state] (item) at (0,0) {Shared item};
+  \node[state] (base) at (3,.62) {Frozen model};
+  \node[state] (adapt) at (3,-.62) {Adapted model};
+  \node[state,fill=CubeWash] (gap) at (6,0) {Score gap};
+  \draw[CubeLink,->] (item.east) -- (base.west);
+  \draw[CubeLink,->] (item.east) -- (adapt.west);
+  \draw[CubeLink,->] (base.east) -- (gap.west);
+  \draw[CubeLink,->] (adapt.east) -- (gap.west);
+\end{tikzpicture}
+\captionof{figure}{A paired comparison with a shared input.}
+\label{fig:example-pair}
+}
+
+\CubeInlineEvidence[.51]{%
+The paired change can differ across prompt families. Report the size of each
+group alongside the average change so readers can trace the aggregate.
+Table~\ref{tab:example-controls} shows illustrative values for answer accuracy.
+}{%
+\raggedright
+\captionof{table}{Illustrative change in accuracy in percentage points.}
+\label{tab:example-controls}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Attribute & Pairs & Change \\
+\midrule
+Object count & 120 & $+7.5$ \\
+Spatial relation & 120 & $+5.0$ \\
+All & 240 & $+6.3$ \\
+\bottomrule
+\end{tabular*}
+}
+
+\end{document}

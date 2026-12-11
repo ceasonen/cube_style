@@ -1,0 +1,204 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cubeai}[2026/12/11 CubeAI single-column preprint]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage{amsmath}
+\RequirePackage{newtxtext}
+\RequirePackage{newtxmath}
+\RequirePackage{microtype}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{tikz}
+\RequirePackage{algorithm}
+\RequirePackage{caption}
+\RequirePackage{listings}
+\RequirePackage{placeins}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{breakable}
+\RequirePackage[authoryear,round]{natbib}
+\RequirePackage{hyperref}
+\RequirePackage{geometry}
+
+\geometry{
+  left=17mm, right=17mm,
+  top=24mm, bottom=22mm,
+  headheight=27pt, headsep=10pt, footskip=22pt
+}
+\definecolor{CubeInk}{HTML}{1F2837}
+\definecolor{CubeNavy}{HTML}{14285D}
+\definecolor{CubeLink}{HTML}{245A98}
+\definecolor{CubeRule}{HTML}{374354}
+\definecolor{CubeWash}{HTML}{EAF2FB}
+
+\hypersetup{colorlinks=true, allcolors=CubeLink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.35em}
+\setlength{\emergencystretch}{1.7em}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.68}
+\renewcommand{\textfraction}{.12}
+\renewcommand{\floatpagefraction}{.68}
+\raggedbottom
+\urlstyle{same}
+
+\newcommand{\CubeTitleBreak}{\par}
+\newcommand{\CubeHeaderLogo}[2][22pt]{%
+  \raisebox{-.5\height}{\includegraphics[height=#1]{#2}}%
+}
+
+\newcommand{\CubeInlineEvidence}[3][.48]{%
+  \par\medskip\noindent
+  \begin{minipage}[t]{\dimexpr\linewidth-#1\linewidth-.04\linewidth\relax}
+    \vspace{0pt}#2%
+  \end{minipage}\hfill
+  \begin{minipage}[t]{#1\linewidth}
+    \vspace{0pt}\centering
+    \captionsetup{hypcap=false}%
+    #3%
+  \end{minipage}%
+  \par\medskip
+}
+
+\definecolor{CubeTop}{HTML}{B6E21A}
+\definecolor{CubeLeft}{HTML}{1679DC}
+\definecolor{CubeRight}{HTML}{EF4444}
+\definecolor{CubeCode}{HTML}{263143}
+\definecolor{CubeCodeAccent}{HTML}{A42B64}
+\definecolor{CubeCodeComment}{HTML}{356D71}
+
+\DeclareCaptionFont{cubealgorithm}{\microtypesetup{protrusion=false}}
+\captionsetup[algorithm]{format=plain,labelfont=bf,labelsep=space,
+  font={normalsize,cubealgorithm},justification=raggedright,singlelinecheck=false,
+  margin=0pt,indention=0pt}
+\lstdefinestyle{cubeai-pseudocode}{
+  language=Python,
+  basicstyle=\small\ttfamily\color{CubeCode},
+  keywordstyle=\color{CubeCodeAccent},
+  commentstyle=\color{CubeCodeComment},
+  emphstyle=\color{CubeCodeAccent},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  numbers=none,
+  aboveskip=5pt,
+  belowskip=5pt,
+  xleftmargin=0pt,
+  resetmargins=true
+}
+
+% The mark uses the same geometry and colors as the homepage favicon.
+\newcommand{\CubeLogo}[1][1.24em]{%
+  \raisebox{-.16\height}{%
+    \resizebox{!}{#1}{%
+      \begin{tikzpicture}[x=1pt,y=-1pt,draw=CubeInk,line join=round,line cap=round]
+        \filldraw[fill=CubeTop,line width=1.2pt]
+          (16,2)--(30,9)--(16,16)--(2,9)--cycle;
+        \filldraw[fill=CubeLeft,line width=1.2pt]
+          (2,9)--(16,16)--(16,30)--(2,23)--cycle;
+        \filldraw[fill=CubeRight,line width=1.2pt]
+          (16,16)--(30,9)--(30,23)--(16,30)--cycle;
+        \draw[line width=.9pt]
+          (20.667,4.333)--(6.667,11.333)
+          (25.333,6.667)--(11.333,13.667)
+          (11.333,4.333)--(25.333,11.333)
+          (6.667,6.667)--(20.667,13.667)
+          (6.667,11.333)--(6.667,25.333)
+          (11.333,13.667)--(11.333,27.667)
+          (2,13.667)--(16,20.667)
+          (2,18.333)--(16,25.333)
+          (20.667,13.667)--(20.667,27.667)
+          (25.333,11.333)--(25.333,25.333)
+          (16,20.667)--(30,13.667)
+          (16,25.333)--(30,18.333);
+      \end{tikzpicture}%
+    }%
+  }%
+}
+
+\makeatletter
+\newcommand{\CubeAuthor}[2]{#1\textsuperscript{#2}}
+\newcommand{\CubeAffiliation}[2]{\textsuperscript{#1}\enspace{\color{black}\sffamily\bfseries #2}}
+\newcommand{\CubeEmail}[1]{\href{mailto:#1}{\nolinkurl{#1}}}
+\newcommand{\CubeCorresponding}{\textdagger}
+\newcommand{\cubeai@affiliations}{}
+\newcommand{\cubeai@contact}{}
+\newcommand{\cubeai@marks}{}
+\newcommand{\CubeHeaderMarks}[1]{\gdef\cubeai@marks{#1}}
+\newcommand{\CubeAffiliations}[1]{\gdef\cubeai@affiliations{#1}}
+\newcommand{\CubeContact}[1]{\gdef\cubeai@contact{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\small\color{CubeInk}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{.40pt}
+\fancypagestyle{preprint-title}{%
+  \fancyhead[L]{\cubeai@marks}%
+  \fancyfoot[L]{\small\color{CubeInk}\cubeai@contact}%
+  \ifx\cubeai@marks\@empty\else\renewcommand{\headrulewidth}{.60pt}\fi%
+}
+\renewcommand{\headrule}{%
+  {\color{CubeRule}\hrule width\headwidth height\headrulewidth}%
+  \vskip-\headrulewidth
+}
+\renewcommand{\footrule}{%
+  {\color{CubeRule}\hrule width\headwidth height\footrulewidth}%
+  \vskip-\footrulewidth}
+
+\renewcommand{\maketitle}{%
+  \thispagestyle{preprint-title}
+  \par\begingroup
+    \setlength{\parskip}{0pt}%
+    \raggedright
+    {\color{CubeNavy}\fontencoding{OT1}\fontfamily{cmr}\fontseries{bx}\fontshape{n}\fontsize{20.5}{24}\selectfont\@title\par}%
+    \ifx\@author\@empty\else
+      \vspace{.80em}{\normalsize\bfseries\@author\par}%
+    \fi
+    \ifx\cubeai@affiliations\@empty\else
+      \vspace{.48em}{\small\cubeai@affiliations\par}%
+    \fi
+  \endgroup
+  \vspace{.45em}%
+}
+\newcommand{\CubeAppendixLayout}{%
+  \small
+  \setlength{\parskip}{.22em}%
+  \setlength{\textfloatsep}{11pt plus 2pt minus 3pt}%
+  \setlength{\intextsep}{8pt plus 2pt minus 2pt}%
+  \setlength{\floatsep}{9pt plus 2pt minus 2pt}%
+  \captionsetup[figure]{skip=5pt,justification=raggedright,singlelinecheck=false}%
+  \captionsetup[table]{skip=4pt,justification=raggedright,singlelinecheck=false}%
+  \setcounter{topnumber}{3}%
+  \setcounter{bottomnumber}{2}%
+  \setcounter{totalnumber}{5}%
+  \renewcommand{\floatpagefraction}{.80}%
+  \setlength{\@fptop}{0pt}%
+  \setlength{\@fpsep}{11pt plus 1pt minus 1pt}%
+  \setlength{\@fpbot}{0pt plus 1fil}%
+  \titlespacing*{\section}{0pt}{1.05em}{.36em}%
+  \titlespacing*{\subsection}{0pt}{.82em}{.24em}%
+  \titlespacing*{\paragraph}{0pt}{1.18ex plus .25ex}{.70em}%
+}
+\makeatother
+
+\titleformat{\section}
+  {\raggedright\Large\bfseries\color{CubeNavy}}{\thesection.}{.50em}{}
+\titleformat{\subsection}
+  {\raggedright\large\bfseries\color{CubeNavy}}{\thesubsection}{.50em}{}
+\titlespacing*{\section}{0pt}{1.25em}{.38em}
+\titlespacing*{\subsection}{0pt}{.92em}{.27em}
+
+\renewenvironment{abstract}{%
+  \begin{tcolorbox}[
+    colback=CubeWash, colframe=CubeWash,
+    boxrule=0pt, arc=2mm, boxsep=0pt, left=3.2mm, right=3.2mm,
+    top=2.8mm, bottom=2.8mm, before skip=.75em, after skip=.85em
+  ]%
+  \small\noindent\textbf{Abstract}\enspace\ignorespaces
+}{%
+  \end{tcolorbox}%
+}
