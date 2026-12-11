@@ -136,9 +136,10 @@ spot checks.
 # Score both model states on the same inputs
 differences = []
 for item in held_out_items:
-    base = score(frozen, item)
-    test = score(adapted, item)
-    differences.append(test - base)
+base = score(frozen, item)
+test = score(adapted, item)
+differences.append(test - base)
+end for
 return mean(differences)
 \end{lstlisting}
 \end{algorithm}

@@ -28,7 +28,7 @@ Put the logo files in a `logos/` directory and replace the sample cube with the 
 
 ## Algorithms, figures, and tables
 
-- Wrap pseudocode in an `algorithm` environment and apply the `cubeai-pseudocode` style to `lstlisting`. The title, note, and top-level code share the same left edge. Nested code keeps its indentation.
+- Wrap pseudocode in an `algorithm` environment and apply the `cubeai-pseudocode` style to `lstlisting`. The title, note, and every line of pseudocode share the same left edge. Use `end for` to mark the end of a loop.
 - Use standard `figure` and `table` environments for full-width content. For narrower content, use `\CubeInlineEvidence[.51]{Text}{Figure or table}` to place it beside the discussion. The optional argument sets the right-hand block to 51% of the line width. Use `\captionof{figure}{…}` or `\captionof{table}{…}` to number inline evidence.
 - Call `\CubeAppendixLayout` after `\appendix` for tighter appendix spacing.
 
