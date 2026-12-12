@@ -5,7 +5,7 @@
 
 A single-column research preprint template by [Cheng Chen](https://alexchenc10.tech/). CubeAI pairs Computer Modern with a compact author block, left-aligned pseudocode, and figures or tables placed alongside the paragraphs that explain them.
 
-**[Download the Overleaf ZIP](https://raw.githubusercontent.com/ceasonen/cube_style/main/cubeai-template.zip)** · **[Read the example PDF](cubeai-example.pdf)** · [Star on GitHub](https://github.com/ceasonen/cube_style)
+[**Interactive preview**](https://alexchenc10.tech/cubeai/) · **[Download the Overleaf ZIP](https://raw.githubusercontent.com/ceasonen/cube_style/main/cubeai-template.zip)** · **[Read the example PDF](cubeai-example.pdf)** · [Star on GitHub](https://github.com/ceasonen/cube_style)
 
 ## See the template in use
 

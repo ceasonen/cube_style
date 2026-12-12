@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CubeAI · LaTeX for research papers</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1260px;padding:0 5%;color:#122849;font:17px/1.55 system-ui;background:radial-gradient(ellipse at 90% 38%,#c2d8f6,transparent 56%),#fcfbf7;min-height:100vh}
+nav,nav a,aside,footer{display:flex;align-items:center;gap:14px}
+nav{justify-content:space-between;border-bottom:1px solid #234d7144;padding:20px 0;font-size:15px;font-weight:600}
+main{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:44px 0}
+a{color:#163d71;text-underline-offset:4px}
+nav a,aside a{text-decoration:none}
+h1{font:normal clamp(62px,8vw,113px)/.93 Georgia,serif;letter-spacing:-.063em;margin:20px 0}
+h1 em{color:#32609c}
+p{max-width:30em;color:#415878}
+small{font:600 13px monospace;letter-spacing:.11em}
+aside,footer{flex-wrap:wrap;margin-top:26px;font-size:15px}
+aside a{border-radius:10px;border:1px solid #bacbe1;padding:12px 17px}
+aside a:first-child{color:white;background:#143866;border-color:#143866}
+aside a:hover{box-shadow:0 6px 16px #285f902e}
+figure{margin:0;text-align:center}
+figure img{width:100%;max-height:68vh;object-fit:contain;filter:drop-shadow(3px 14px 23px #17396332)}
+footer{justify-content:center;gap:4px}
+button{font:inherit;border:none;background:transparent;color:inherit;padding:7px 12px;cursor:pointer;border-radius:30px}
+button[aria-pressed=true]{background:white;box-shadow:0 2px 10px #11223316}
+@media(max-width:760px){main{display:block;padding:30px 0}figure{margin-top:30px}aside a{padding:10px}footer{font-size:13px}nav{font-size:13px}}
+</style>
+</head>
+<body>
+<nav><a href="https://alexchenc10.tech/#projects">← Cheng Chen</a><a href="https://github.com/ceasonen/cube_style">☆ Star on GitHub</a></nav>
+<main>
+<section>
+<small>LATEX · PREPRINT TEMPLATE</small>
+<h1>CubeAI<br><em>LaTeX</em></h1>
+<p>Give your paper room to breathe. A single column keeps equations, figures and pseudocode close to the argument.</p>
+<aside><a href="../cubeai-template.zip" download>Download ZIP ↓</a><a href="../cubeai-example.pdf">Read the PDF ↗</a></aside>
+<p>Upload the ZIP to Overleaf or compile <code>main.tex</code> locally with pdfLaTeX.</p>
+</section>
+<figure>
+<a href="../cubeai-example.pdf"><img src="previews/first-page.webp" alt="CubeAI title page"></a>
+<footer aria-label="Sample pages">
+<button data-page="first-page" aria-pressed="true">Title page</button><button data-page="algorithm-and-results" aria-pressed="false">Algorithm</button><button data-page="appendix" aria-pressed="false">Appendix</button>
+</footer>
+</figure>
+</main>
+<script>
+const tabs = document.querySelectorAll('[data-page]');
+const page = document.querySelector('figure img');
+tabs.forEach(tab => tab.onclick = () => {
+  page.src = new URL(tab.dataset.page + '.webp', page.src).href;
+  page.alt = 'CubeAI ' + tab.textContent;
+  tabs.forEach(other => other.setAttribute('aria-pressed',other===tab));
+});
+</script>
+</body></html>
